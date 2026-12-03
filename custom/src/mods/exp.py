@@ -51,7 +51,8 @@ def merge_cfg(exp: _Exp, cfg_list):
         if isinstance(value, str) and value == "None":
             setattr(exp, key, None)
     update_scale(exp)
-    update_classes(exp)
+    if Path(exp.data_dir).exists():
+        update_classes(exp)
 
 
 def update_scale(exp):
