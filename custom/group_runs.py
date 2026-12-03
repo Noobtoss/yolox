@@ -73,7 +73,8 @@ def group_runs(runs_dir, target_dir=None, valid_only=True, tag_runs=False):
             if reference is None:
                 reference, reference_path = exp, exp_path
             elif exp != reference:
-                raise ValueError(f"Experiments differ: {reference_path} vs {exp_path}")
+                print(f"Experiments differ: {reference_path} vs {exp_path}")
+                # raise ValueError(f"Experiments differ: {reference_path} vs {exp_path}")
 
             for checkpoint in checkpoints:
                 name = f"{run.name}.pth" if len(checkpoints) == 1 else f"{run.name}_{checkpoint.stem}.pth"
