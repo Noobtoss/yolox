@@ -3,41 +3,21 @@ import torch
 import torch.nn as nn
 import coremltools as ct
 
+from .coreml_yolox import CoreMLYolox
+
 
 DEVICE = torch.device("cpu")
 
 
-class YoloxDetectModel(nn.Module):
-    """Wrap a YOLOX model for Apple iOS CoreML export."""
-
-    def __init__(self, model, im, num_of_class, device='cpu'):
-        """Initialize the YOLOXDetectModel class with a YOLO model and example image."""
-        super().__init__()
-        _, _, h, w = im.shape
-        self.model = model
-        self.nc = num_of_class  # number of classes
-        self.register_buffer("normalize", torch.tensor([1.0 / w, 1.0 / h, 1.0 / w, 1.0 / h], device=device))
-
-    def forward(self, x):
-        """Normalize predictions of object detection model with input size-dependent factors."""
-        x = x[:, [2, 1, 0], :, :]  # RGB to BGR
-        out_pred = self.model(x)
-        xywh = out_pred[:, :, :4][0]
-        objectness = out_pred[0][:, 4:5]
-        class_conf = out_pred[0][:, 5:5 + self.nc]
-        class_scores = objectness * class_conf
-        return class_scores, xywh * self.normalize
-
-
-def coreml_export(model: nn.Module, exp, output_name: str) -> None:
-    """Convert the YOLOX model to Core ML and save it."""
+def coreml_converter(model: nn.Module, exp) -> ct.models.MLModel:
+    """Convert the YOLOX model to Core ML and return it."""
     names = [name for _, name in sorted(exp.names.items())]
     nc = exp.num_classes
     if len(names) != nc:
         raise ValueError("Experiment class names do not match num_classes")
 
     im = torch.zeros(1, 3, exp.test_size[0], exp.test_size[1]).to(DEVICE)
-    model = YoloxDetectModel(model, im, nc, DEVICE)
+    model = CoreMLYolox(model, im, nc, DEVICE)
     model.eval().to(DEVICE)
 
     with torch.no_grad():
@@ -140,4 +120,4 @@ def coreml_export(model: nn.Module, exp, output_name: str) -> None:
     ct_model.author = metadata.pop("author")
     ct_model.user_defined_metadata.update({k: str(v) for k, v in metadata.items()})
 
-    ct_model.save(output_name)
+    return ct_model

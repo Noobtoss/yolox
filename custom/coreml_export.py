@@ -7,9 +7,10 @@ import torch
 import torch.nn as nn
 from yolox.exp import get_exp
 
-from src.coreml_export_utils import DEVICE, coreml_export
-
+sys.path.append(str(Path(__file__).parent))
 sys.path.append(str(Path(__file__).parents[0] / "src"))
+
+from src.coreml.coreml_converter import DEVICE, coreml_converter
 
 # Example: python -m custom.coreml_export --ckpt runs/06Base_baseline/best_ckpt.pth --exp_file custom/src/06Base.py
 
@@ -70,10 +71,8 @@ def main():
 
     model = build_model(exp=exp, ckpt=args.ckpt)
 
-    coreml_export(model=model,
-                  exp=exp,
-                  output_name=os.path.splitext(args.ckpt)[0] + ".mlpackage"
-                  )
+    ct_model = coreml_converter(model=model, exp=exp)
+    ct_model.save(os.path.splitext(args.ckpt)[0] + ".mlpackage")
 
 
 if __name__ == "__main__":
