@@ -3,22 +3,17 @@ import torch
 import torch.nn as nn
 import coremltools as ct
 
-from .coreml_yolox import CoreMLYolox
+from .coreml_yolox import DEVICE
 
 
-DEVICE = torch.device("cpu")
-
-
-def coreml_converter(model: nn.Module, exp) -> ct.models.MLModel:
+def coreml_converter(model: nn.Module) -> ct.models.MLModel:
     """Convert the YOLOX model to Core ML and return it."""
-    names = [name for _, name in sorted(exp.names.items())]
-    nc = exp.num_classes
+    names = [name for _, name in sorted(model.names.items())]
+    nc = model.nc
     if len(names) != nc:
-        raise ValueError("Experiment class names do not match num_classes")
+        raise ValueError("Class names do not match num_classes")
 
-    im = torch.zeros(1, 3, exp.test_size[0], exp.test_size[1]).to(DEVICE)
-    model = CoreMLYolox(model, im, nc, DEVICE)
-    model.eval().to(DEVICE)
+    im = torch.zeros(1, 3, model.test_size[0], model.test_size[1]).to(DEVICE)
 
     with torch.no_grad():
         y = model(im)

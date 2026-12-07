@@ -3,14 +3,13 @@ import sys
 from pathlib import Path
 import argparse
 from argparse import Namespace
-import torch
-import torch.nn as nn
 from yolox.exp import get_exp
 
 sys.path.append(str(Path(__file__).parent))
 sys.path.append(str(Path(__file__).parents[0] / "src"))
 
-from src.coreml.coreml_converter import DEVICE, coreml_converter
+from src.coreml.coreml_converter import coreml_converter
+from src.coreml.coreml_yolox import build_model
 
 # Example: python -m custom.coreml_export --ckpt runs/06Base_baseline/best_ckpt.pth --exp_file custom/src/06Base.py
 
@@ -18,21 +17,6 @@ DEFAULT_ARGS = Namespace(
     exp_dir="07Demo",
     opts=[]
 )
-
-
-def build_model(exp, ckpt: str) -> nn.Module:
-    """Build the YOLOX model and load its checkpoint."""
-    model = exp.get_model()
-
-    # PyTorch >=2.6 defaults to weights_only=True, which can reject NumPy AP metrics.
-    # For trusted training checkpoints, weights_only=False permits loading that metadata.
-    checkpoint = torch.load(ckpt, map_location=DEVICE, weights_only=False)
-    if "model" in checkpoint:
-        checkpoint = checkpoint["model"]
-
-    model.load_state_dict(checkpoint)
-    model.head.decode_in_inference = True
-    return model.eval().to(DEVICE)
 
 
 def parse_args() -> Namespace:
@@ -71,7 +55,7 @@ def main():
 
     model = build_model(exp=exp, ckpt=args.ckpt)
 
-    ct_model = coreml_converter(model=model, exp=exp)
+    ct_model = coreml_converter(model=model)
     ct_model.save(os.path.splitext(args.ckpt)[0] + ".mlpackage")
 
 
