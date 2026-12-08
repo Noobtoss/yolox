@@ -37,7 +37,7 @@ def resolve_exp(args: Namespace) -> None:
     if args.exp_dir is not None:
         args.exp_file = os.path.join(args.exp_dir, "exp.py")
         with os.scandir(args.exp_dir) as files:
-            checkpoints = [file.path for file in files if file.is_file() and file.name.endswith(".pth")]
+            checkpoints = sorted([file.path for file in files if file.is_file() and file.name.endswith(".pth")])
         args.ckpt = checkpoints[0]
 
 
