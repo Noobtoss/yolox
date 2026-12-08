@@ -34,8 +34,8 @@ class IgnoreRunFields(ast.NodeTransformer):
         return self.generic_visit(node)
 
 
-def read_exp(exp_path):
-    tree = ast.parse(exp_path.read_text(encoding="utf-8"))
+def read_exp(exp_file):
+    tree = ast.parse(exp_file.read_text(encoding="utf-8"))
     return ast.dump(IgnoreRunFields().visit(tree), include_attributes=False)
 
 
@@ -60,21 +60,21 @@ def group_runs(runs_dir, target_dir=None, valid_only=True, tag_runs=False):
     completed = []
     for group, runs in groups.items():
         target = target_dir / "yolox" / group if tag_runs else target_dir / group
-        reference_path = target / "exp.py" if target.exists() or target.is_symlink() else None
-        reference = read_exp(reference_path) if reference_path else None
+        reference_file = target / "exp.py" if target.exists() or target.is_symlink() else None
+        reference = read_exp(reference_file) if reference_file else None
         moves = {}
         for run in runs:
-            exp_path = run / "exp.py"
+            exp_file = run / "exp.py"
             checkpoints = sorted(path for path in run.rglob("*.pth") if path.is_file())
-            if not exp_path.is_file() or not checkpoints:
+            if not exp_file.is_file() or not checkpoints:
                 print(f"Warning: skipping {run}: missing exp.py or .pth checkpoints")
                 continue
-            exp = read_exp(exp_path)
+            exp = read_exp(exp_file)
             if reference is None:
-                reference, reference_path = exp, exp_path
+                reference, reference_file = exp, exp_file
             elif exp != reference:
-                print(f"Experiments differ: {reference_path} vs {exp_path}")
-                # raise ValueError(f"Experiments differ: {reference_path} vs {exp_path}")
+                print(f"Experiments differ: {reference_file} vs {exp_file}")
+                # raise ValueError(f"Experiments differ: {reference_file} vs {exp_file}")
 
             for checkpoint in checkpoints:
                 name = f"{run.name}.pth" if len(checkpoints) == 1 else f"{run.name}_{checkpoint.stem}.pth"
@@ -86,7 +86,7 @@ def group_runs(runs_dir, target_dir=None, valid_only=True, tag_runs=False):
             if all(checkpoint in moves.values() for checkpoint in checkpoints):
                 completed.append(run)
         if moves:
-            plans.append((target, {"exp.py": reference_path, **moves}))
+            plans.append((target, {"exp.py": reference_file, **moves}))
 
     for target, moves in plans:
         print(f"Organizing into {target}")
