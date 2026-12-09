@@ -14,7 +14,7 @@ from src.coreml.coreml_yolox import build_model
 # Example: python -m custom.coreml_export --ckpt runs/06Base_baseline/best_ckpt.pth --exp_file custom/src/06Base.py
 
 DEFAULT_ARGS = Namespace(
-    exp_dir="07Demo",
+    exp_dir="../results/yolox/07Demo",
     opts=[]
 )
 
