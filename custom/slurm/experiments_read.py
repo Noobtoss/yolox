@@ -26,7 +26,7 @@ def experiments_read(text, task_ids):
     return experiments
 
 if __name__ == "__main__":
-    array_str = sys.argv[1] if len(sys.argv) > 1 else "1-3"
+    array_str = sys.argv[1] if len(sys.argv) > 1 else "1-8"
     experiments_file = sys.argv[2] if len(sys.argv) > 2 else "experiments.json"
     task_ids  = parse_array_ids(array_str)
 

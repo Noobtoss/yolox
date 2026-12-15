@@ -1,131 +1,82 @@
 {
-  "07Fickenscher": {
+  "04_yolox_s_640": {
     "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "imgsz": 1280,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/07Fickenscher/annotation_train.json",
-    "val_ann": "experiments/07Fickenscher/annotation_test.json",
-    "epochs": 100
-  },
-  "07Demo": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "imgsz": 1280,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/07Demo/annotation_train.json",
-    "val_ann": "experiments/07Demo/annotation_test.json",
-    "epochs": 50
-  },
-  "07DemoSuperCat": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "imgsz": 1280,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/07DemoSuperCat/annotation_train.json",
-    "val_ann": "experiments/07DemoSuperCat/annotation_test.json",
-    "epochs": 50
-  },
-  "04": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": "None",
+    "ckpt": "checkpoints/yolox_s.pth",
+    "scale": "yolox_s",
     "imgsz": 640,
     "data_dir": "../../data_hub/datasets",
     "train_ann": "experiments/04/annotation_train.json",
     "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-  "04_scl4_head_m": {
+  "04_yolox_s_1280": {
     "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": "4",
-    "cls_feat_loss": "sup_con_loss",
-    "cls_feat_proj_head": "m",
+    "ckpt": "checkpoints/yolox_s.pth",
+    "scale": "yolox_s",
+    "imgsz": 1280,
+    "data_dir": "../../data_hub/datasets",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
+    "epochs": 100
+  },
+  "04_yolox_m_640": {
+    "exp": "custom/src/06Base.py",
+    "ckpt": "checkpoints/yolox_m.pth",
+    "scale": "yolox_m",
     "imgsz": 640,
     "data_dir": "../../data_hub/datasets",
     "train_ann": "experiments/04/annotation_train.json",
     "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-  "04Mixed": {
+  "04_yolox_m_1280": {
     "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
+    "ckpt": "checkpoints/yolox_m.pth",
+    "scale": "yolox_m",
+    "imgsz": 1280,
     "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04Mixed/annotation_train.json",
-    "val_ann": "experiments/04Mixed/annotation_val.json",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-  "04Mixed50pctBottom": {
+  "04_yolox_l_640": {
     "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
+    "ckpt": "checkpoints/yolox_l.pth",
+    "scale": "yolox_l",
     "imgsz": 640,
     "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04Mixed/annotation_train_50pctbottom.json",
-    "val_ann": "experiments/04Mixed/annotation_val.json",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-    "04Mixed20pctBottom": {
+  "04_yolox_l_1280": {
     "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
+    "ckpt": "checkpoints/yolox_l.pth",
+    "scale": "yolox_l",
+    "imgsz": 1280,
     "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04Mixed/annotation_train_20pctbottom.json",
-    "val_ann": "experiments/04Mixed/annotation_val.json",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-  "04Mixed10pctBottom": {
+  "04_yolox_x_640": {
     "exp": "custom/src/06Base.py",
     "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
+    "scale": "yolox_x",
     "imgsz": 640,
     "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04Mixed/annotation_train_10pctbottom.json",
-    "val_ann": "experiments/04Mixed/annotation_val.json",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   },
-  "04SeparateClasses": {
+  "04_yolox_x_1280": {
     "exp": "custom/src/06Base.py",
     "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
+    "scale": "yolox_x",
+    "imgsz": 1280,
     "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04SeparateClasses/annotation_train.json",
-    "val_ann": "experiments/04SeparateClasses/annotation_val.json",
-    "epochs": 100
-  },
-  "04SeparateClasses50pctBottom": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04SeparateClasses/annotation_train_50pctbottom.json",
-    "val_ann": "experiments/04SeparateClasses/annotation_val.json",
-    "epochs": 100
-  },
-  "04SeparateClasses20pctBottom": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04SeparateClasses/annotation_train_20pctbottom.json",
-    "val_ann": "experiments/04SeparateClasses/annotation_val.json",
-    "epochs": 100
-  },
-  "04SeparateClasses10pctBottom": {
-    "exp": "custom/src/06Base.py",
-    "ckpt": "checkpoints/yolox_x.pth",
-    "cls_feat": 0,
-    "imgsz": 640,
-    "data_dir": "../../data_hub/datasets",
-    "train_ann": "experiments/04SeparateClasses/annotation_train_10pctbottom.json",
-    "val_ann": "experiments/04SeparateClasses/annotation_val.json",
+    "train_ann": "experiments/04/annotation_train.json",
+    "val_ann": "experiments/04/annotation_val.json",
     "epochs": 100
   }
 }
