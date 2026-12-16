@@ -6,7 +6,7 @@ import coremltools as ct
 from .coreml_yolox import DEVICE
 
 
-def coreml_converter(model: nn.Module) -> ct.models.MLModel:
+def coreml_converter(model: nn.Module, score_thresh: float = 0.4, nms_thresh: float = 0.5) -> ct.models.MLModel:
     """Convert the YOLOX model to Core ML and return it."""
     names = [name for _, name in sorted(model.names.items())]
     nc = model.nc
@@ -65,8 +65,8 @@ def coreml_converter(model: nn.Module) -> ct.models.MLModel:
     nms.coordinatesOutputFeatureName = "coordinates"
     nms.iouThresholdInputFeatureName = "iouThreshold"
     nms.confidenceThresholdInputFeatureName = "confidenceThreshold"
-    nms.iouThreshold = 0.5
-    nms.confidenceThreshold = 0.4
+    nms.iouThreshold = nms_thresh
+    nms.confidenceThreshold = score_thresh
     nms.pickTop.perClass = False  # Intentionally suppress overlapping boxes across classes.
     nms.stringClassLabels.vector.extend(names)
     nms_model = ct.models.MLModel(nms_spec)

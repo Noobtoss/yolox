@@ -55,7 +55,7 @@ def main():
 
     model = build_model(exp=exp, ckpt=args.ckpt)
 
-    ct_model = coreml_converter(model=model)
+    ct_model = coreml_converter(model=model, score_thresh=0.4, nms_thresh=0.5)
     ct_model.save(os.path.splitext(args.ckpt)[0] + ".mlpackage")
 
 
