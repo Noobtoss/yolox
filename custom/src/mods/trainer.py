@@ -24,6 +24,11 @@ from yolox.core import Trainer as _Trainer
 from .wandb_logger import WandbLogger as WandbLogger
 
 
+def get_model_params(model_summary):
+    params, gflops = model_summary.removeprefix("Params: ").split("M, Gflops: ")
+    return {"model/params": round(float(params) * 1_000_000), "model/gflops": float(gflops)}
+
+
 def save_exp(exp, exp_file, run_dir):
     marker = "\n\n# Resolved training configuration\n"
     source = Path(exp_file).read_text(encoding="utf-8").split(marker, 1)[0]
@@ -72,9 +77,8 @@ class Trainer(_Trainer):
         # model related init
         torch.cuda.set_device(self.local_rank)
         model = self.exp.get_model()
-        logger.info(
-            "Model Summary: {}".format(get_model_info(model, self.exp.test_size))
-        )
+        model_summary = get_model_info(model, self.exp.test_size)
+        logger.info("Model Summary: {}".format(model_summary))
         model.to(self.device)
 
         # solver related init
@@ -125,6 +129,7 @@ class Trainer(_Trainer):
                     self.exp,
                     self.evaluator.dataloader.dataset
                 )
+                self.wandb_logger.log_metrics(get_model_params(model_summary))
                 # <<< MOD
             elif self.args.logger == "mlflow":
                 self.mlflow_logger = MlflowLogger()

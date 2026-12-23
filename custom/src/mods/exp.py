@@ -32,7 +32,7 @@ def check_exp_value(exp):
             setattr(exp, value, float(getattr(exp, value)))
 
 
-def tag(exp):
+def tag_exp(exp):
     exp.run_name = exp.exp_name
     exp.model_name = exp.scale
     train_folder = Path(exp.train_ann).parent.name or Path(exp.data_dir).stem
@@ -227,7 +227,7 @@ class Exp(_Exp):
 
     def merge(self, cfg_list):
         merge_cfg(self, cfg_list)
-        tag(self)
+        tag_exp(self)
         check_exp_value(self)
 
     def get_dataset(self, cache: bool = False, cache_type: str = "ram"):
